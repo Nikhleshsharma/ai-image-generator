@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Generator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10101b;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 22px;
+      text-align: center;
+      border-bottom: 1px solid #303044;
+    }
+
+    header h1 {
+      color: #a78bfa;
+      margin: 0;
+    }
+
+    main {
+      max-width: 650px;
+      margin: 65px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+
+    p {
+      color: #b8b8ca;
+      line-height: 1.6;
+    }
+
+    textarea {
+      width: 100%;
+      height: 130px;
+      padding: 18px;
+      margin-top: 20px;
+      border-radius: 14px;
+      border: 1px solid #484866;
+      background: #1c1c2c;
+      color: white;
+      font-size: 16px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 16px 28px;
+      border: 0;
+      border-radius: 12px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7c3aed;
+    }
+
+    #message {
+      margin-top: 25px;
+      color: #c4b5fd;
+    }
+
+    footer {
+      text-align: center;
+      color: #77778b;
+      padding: 25px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>✨ AI Image Studio</h1>
+  </header>
+
+  <main>
+    <h2>Create Images with AI</h2>
+
+    <p>
+      Turn your imagination into beautiful images.
+      Describe the picture you want to create.
+    </p>
+
+    <textarea
+      id="prompt"
+      placeholder="Describe your dream image..."
+    ></textarea>
+
+    <br>
+
+    <button onclick="generateImage()">
+      Generate Image ✨
+    </button>
+
+    <p id="message">
+      Your creative journey starts here!
+    </p>
+  </main>
+
+  <footer>
+    AI Image Studio | Open Source Project
+  </footer>
+
+  <script>
+    function generateImage() {
+      const prompt = document
+        .getElementById("prompt").value.trim();
+
+      const message = document.getElementById("message");
+
+      if (!prompt) {
+        message.textContent = "Please describe your image first.";
+        return;
+      }
+
+      message.textContent =
+        "Your prompt is ready! AI model connection is the next step.";
+    }
+  </script>
+</body>
+</html>
